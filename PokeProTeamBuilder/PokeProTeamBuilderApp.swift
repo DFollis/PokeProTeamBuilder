@@ -11,7 +11,7 @@ import SwiftUI
 struct PokeProTeamBuilderApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(model: ContentViewModel())
         }
     }
 }

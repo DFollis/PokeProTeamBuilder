@@ -7,17 +7,17 @@
 
 import SwiftUI
 
-//Header component
+// Header component
 struct HeaderView: View {
     let text: String
-    var body: some View{
+    var body: some View {
         HStack {
             Text(text)
                 .bold()
                 .font(.system(.title))
         }
     }
-    
+
 }
 
 #Preview {

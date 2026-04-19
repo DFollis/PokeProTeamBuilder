@@ -5,39 +5,38 @@
 //  Created by Dylan Follis on 4/10/26.
 //
 
-
 import SwiftUI
 
 /// Creates an Array of Sets for the team's type matchups
 /// - Parameter team: a PokemonTeam of Team Members
 /// - Returns: And Array of Sets of Pokemon Types
-func makeSets(team: PokemonTeam) -> Array<Set<PokemonType>> {
-    var typeSet: Array<Set<PokemonType>> = []
+func makeSets(team: PokemonTeam) -> [Set<PokemonType>] {
+    var typeSet: [Set<PokemonType>] = []
     var weaknessSet: Set<PokemonType> = []
     var resistanceSet: Set<PokemonType> = []
     var immunitySet: Set<PokemonType> = []
-    //loops through the team and adds their type matchups to the 3 different sets
+    // loops through the team and adds their type matchups to the 3 different sets
     for member in team.listofpokemon() {
-        if let m = member{
+        if let m = member {
             weaknessSet.formUnion(typeWeakness[m.pokemon.type1]!)
             resistanceSet.formUnion(typeResistance[m.pokemon.type1]!)
             immunitySet.formUnion(typeImmunity[m.pokemon.type1]!)
-            if let t2 = m.pokemon.type2{
+            if let t2 = m.pokemon.type2 {
                 weaknessSet.formUnion(typeWeakness[t2]!)
                 resistanceSet.formUnion(typeResistance[t2]!)
                 immunitySet.formUnion(typeImmunity[t2]!)
             }
         }
     }
-    //adds the sets to the Array
+    // adds the sets to the Array
     typeSet.append(weaknessSet)
     typeSet.append(resistanceSet)
     typeSet.append(immunitySet)
-    
+
     return typeSet
 }
 struct TypeMatchupView: View {
-    let team: PokemonTeam
+    @Binding var team: PokemonTeam
     var body: some View {
         let typeSets = makeSets(team: team)
         ScrollView {
@@ -54,6 +53,14 @@ struct TypeMatchupView: View {
         .padding()
     }
 }
+
 #Preview {
-    TypeMatchupView(team: sampleData.Team)
+    struct Preview: View {
+        @State var team: PokemonTeam = sampleData.Team
+        var body: some View {
+            TypeMatchupView(team: $team)
+        }
+    }
+
+    return Preview()
 }

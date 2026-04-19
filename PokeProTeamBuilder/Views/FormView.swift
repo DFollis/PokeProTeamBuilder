@@ -7,9 +7,9 @@
 
 import SwiftUI
 
-func getTypes() -> Array<PokemonType> {
-    var types: Array<PokemonType> = []
-    PokemonType.allCases.forEach{ type in
+func getTypes() -> [PokemonType] {
+    var types: [PokemonType] = []
+    PokemonType.allCases.forEach { type in
         types.append(type)
     }
     types.sort()
@@ -18,53 +18,53 @@ func getTypes() -> Array<PokemonType> {
 
 struct FormView: View {
     @State private var term: String = ""
-    @State private var type1: PokemonType? = nil
-    @State private var type2: PokemonType? = nil
+    @State private var type1: PokemonType?
+    @State private var type2: PokemonType?
     @State private var includeMythic: Bool = false
     @State private var baseStatTotal: Int = 200
-    
+
     let step = 25
     let range = 175...800
-    
+
     var body: some View {
-        NavigationStack{
+        NavigationStack {
             Form {
-                TextField(text: $term, prompt: Text("Pokemon Name") ){
+                TextField(text: $term, prompt: Text("Pokemon Name") ) {
                     Text("Search")
                 }
-                Section("Choose Types"){
-                    Picker("Type 1", selection: $type1 ){
-                        ForEach(PokemonType.allCases){ type in
-                            //tag typecasting on the value of the text field
+                Section("Choose Types") {
+                    Picker("Type 1", selection: $type1 ) {
+                        ForEach(PokemonType.allCases) { type in
+                            // tag typecasting on the value of the text field
                             Text(type.rawValue.titlized).tag(type as PokemonType?)
                         }
-                        
+
                     }
-                    Picker("Type 2", selection: $type2 ){
-                        ForEach(PokemonType.allCases){ type in
-                            //tag typecasting on the value of the text field
+                    Picker("Type 2", selection: $type2 ) {
+                        ForEach(PokemonType.allCases) { type in
+                            // tag typecasting on the value of the text field
                             Text(type.rawValue.titlized).tag(type as PokemonType?)
                         }
                     }
-                    
+
                 }
-                Section{
-                    //toggle to include Mythical pokemon in search
+                Section {
+                    // toggle to include Mythical pokemon in search
                     Toggle("Include Mythicals?", isOn: $includeMythic)
                 }
-                Section{
-                    //sets a minium Base Stat total for search results
-                    Stepper(value: $baseStatTotal, in: range, step: step){
+                Section {
+                    // sets a minium Base Stat total for search results
+                    Stepper(value: $baseStatTotal, in: range, step: step) {
                         Text("BST Min: \(baseStatTotal)")
                     }
                 }
                 HStack {
-                    Button("Cancel"){
-                        
+                    Button("Cancel") {
+
                     }
                     .foregroundStyle(.red)
-                    Button("Search"){
-                        
+                    Button("Search") {
+
                     }
                     .buttonStyle(.borderedProminent)
                     .frame(maxWidth: .infinity, alignment: .trailing)
@@ -72,7 +72,7 @@ struct FormView: View {
             }
             .navigationTitle("Search")
         }
-        
+
     }
 }
 

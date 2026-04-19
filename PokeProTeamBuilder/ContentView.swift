@@ -8,17 +8,31 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var team: PokemonTeam
+    var model: ContentViewModel
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+
+        TabView {
+            Tab("Team", systemImage: "list.clipboard") {
+                ListView(team: $team)
+            }
+
+            Tab("Matchups", systemImage: "arrow.3.trianglepath") {
+                TypeMatchupView(team: $team)
+
+            }
+            Tab(role: .search) {
+                FormView()
+            }
         }
-        .padding()
+    }
+    init(model: ContentViewModel) {
+        
+        self.model = model
+        self.team = self.model.data.Team
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(model: ContentViewModel())
 }

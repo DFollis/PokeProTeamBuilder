@@ -5,9 +5,8 @@
 //  Created by Dylan Follis on 4/9/26.
 //
 
-
 import Foundation
 
-struct PokemonAbility{
+struct PokemonAbility {
     let name: String
 }
