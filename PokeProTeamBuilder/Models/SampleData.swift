@@ -43,24 +43,8 @@ private let poke5 = TeamMember(pokemon: weedle, heldItem: sitrusBerry, ability: 
 private let poke6 = TeamMember(pokemon: arceus, heldItem: sitrusBerry, ability: multitype, move1: tackle, move2: growl, move3: leer, move4: sandAttack)
 
 // builds a team
-private let team = PokemonTeam(poke1: poke1, poke2: poke2, poke3: poke3, poke4: poke4, poke5: poke5, poke6: poke6)
+private let team = PokemonTeam(
+    teamName: "Test Name",
+    members: [poke1, poke2, poke3, poke4, poke5, poke6])
 
 let sampleData: SampleData = SampleData(Pokemon: [bulbasaur, charmander, squirtle, caterpie, weedle, arceus], Team: team, Items: [sitrusBerry])
-
-// sample data as an extension
-// extension Item{
-//    static let sampleData = [Item(name: "Sitrus Berry")]
-// }
-// extension Pokemon{
-//    static let sampleData = [
-//        Pokemon(PokeID: UUID(), name: "Bulbasaur", DexID: 1, Weight: 15.2, Height: 28, Type1: .grass, Type2: .poison, HeldItem: Sitrus_Berry),
-//        Pokemon(PokeID: UUID(), name: "Charmander", DexID: 4, Weight: 18.7, Height: 24, Type1: .fire, Type2: nil, HeldItem: Sitrus_Berry),
-//        Pokemon(PokeID: UUID(), name: "Squirtle", DexID: 7, Weight: 19.8, Height: 20, Type1: .water, Type2: nil, HeldItem: nil),
-//        Pokemon(PokeID: UUID(), name: "Caterpie", DexID: 10, Weight: 6.4, Height: 12, Type1: .bug, Type2: nil, HeldItem: nil),
-//        Pokemon(PokeID: UUID(), name: "Weedle", DexID: 13, Weight: 7.1, Height: 12, Type1: .bug, Type2: .poison, HeldItem: Sitrus_Berry),
-//        Pokemon(PokeID: UUID(), name: "Arceus", DexID: 493, Weight: 705.5, Height: 126, Type1: .normal, Type2: nil, HeldItem: Sitrus_Berry)
-//    ]
-// }
-// extension PokemonTeam{
-//    static let sampleData = [PokemonTeam(Poke1: Bulbasaur, Poke2: Charmander, Poke3: Squirtle, Poke4: Caterpie, Poke5: Weedle, Poke6: Arceus)]
-// }

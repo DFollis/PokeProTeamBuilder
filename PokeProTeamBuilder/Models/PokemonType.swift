@@ -5,17 +5,6 @@
 //  Created by Dylan Follis on 4/8/26.
 //
 
-// struct PokemonType {
-//    let name: String
-//    let supereffective: [PokemonType]
-//    let notveryeffective: [PokemonType]
-//    let noeffect: [PokemonType]
-//    let weak: [PokemonType]
-//    let resist: [PokemonType]
-//    let immune: [PokemonType]
-//
-// }
-
 enum PokemonType: String, CaseIterable, Comparable, Identifiable {
 
     case grass

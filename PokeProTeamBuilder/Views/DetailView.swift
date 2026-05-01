@@ -9,6 +9,9 @@ import SwiftUI
 
 struct DetailView: View {
     let member: TeamMember
+    let deleteMember: (() -> Void)?
+    @State private var isShowingAlert: Bool = false
+
     var body: some View {
         ScrollView {
             // Displays name and pokemon image
@@ -20,8 +23,7 @@ struct DetailView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 200, height: 200)
-                        .background(Color(red: 200/255, green: 200/255, blue: 200/255))
-                        .clipShape(Circle())
+                        .imageModifier()
 
                     // checks for a held item
                     if let item = member.heldItem {
@@ -95,11 +97,29 @@ struct DetailView: View {
                     label: {
                         Label("Moves", systemImage: "list.bullet")
                     })
+                // Delete buttons with Alert message
+                if let dm = deleteMember {
+                    Button("Delete", role: .destructive) {
+                        isShowingAlert = true
+                    }
+                    .alert("Warning", isPresented: $isShowingAlert) {
+                        Button("Yes", role: .destructive) {
+                            dm()
+                            isShowingAlert = false
+                        }
+                        Button("No", role: .cancel) {
+                            isShowingAlert = false
+                        }
+                    } message: {
+                        Text("Are you sure you want to remove this Pokemon?")
+                    }
+                }
             }
+
         }
     }
 }
 
 #Preview {
-    DetailView(member: sampleData.Team.poke1!)
+    DetailView(member: sampleData.Team.members[0], deleteMember: {})
 }

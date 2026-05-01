@@ -9,27 +9,54 @@ import SwiftUI
 
 struct ListView: View {
     @Binding var team: PokemonTeam
+    @State private var isShowingSheet: Bool = false
+
     var body: some View {
         NavigationStack {
             List {
                 // Goes through the Team list and displays team members
                 // had to use id: \.self because of a "Non-constant range" issue
-                ForEach(0..<team.listofpokemon().count, id: \.self) { idx in
-                    if let member = team.listofpokemon()[idx]{
-                        NavigationLink(destination: DetailView(member: member).navigationTitle("Team Member Details").navigationBarTitleDisplayMode(.inline), label: {
-                            TeamItemView(pokemon: member.pokemon)
-                        })
-                    }
-                    
-                }
+                ForEach(0..<team.members.count, id: \.self) { idx in
+                    makeRow(idx: idx)
+              }
                 .onDelete(perform: delete)
+
             }
             .navigationTitle("Team")
             .navigationBarTitleDisplayMode(.large)
+            .navigationBarItems(trailing: Button(action: search) {
+                Image(systemName: "magnifyingglass.circle")
+            }
+                .sheet(isPresented: $isShowingSheet) {
+                    FormView(cancelFunc: {isShowingSheet.toggle()}) // toggles the bool, allowing the sheet to open and close
+                }
+            )
+
         }
     }
-    func delete(at offsets: IndexSet){
-        team.removeTeamMember()
+
+    /// Makes rows of TeamMembers for the List View
+    /// - Parameter idx: and Int of the index of the team to get the members
+    /// - Returns: A TeamItemView for each member of the team
+    @ViewBuilder func makeRow(idx: Int) -> some View {
+        NavigationLink(
+            destination: DetailView(
+                member: team.members[idx],
+                deleteMember: {team.deleteTeamMember(member: team.members[idx])})
+            .navigationTitle("Team Member Details")
+            .navigationBarTitleDisplayMode(.inline),
+            label: {
+                TeamItemView(pokemon: team.members[idx].pokemon)
+            })
+    }
+    /// Deletes a TeamMember at the index
+    /// - Parameter idx: and IndexSet of the TeamMember
+    func delete(_ idx: IndexSet) {
+        team.deleteTeamMember(atOffSets: idx)
+    }
+    /// Toggles the search sheet when pressed
+    func search() {
+        isShowingSheet.toggle()
     }
 }
 

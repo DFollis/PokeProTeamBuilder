@@ -8,6 +8,7 @@
 import Foundation
 
 struct TeamMember {
+    let id: UUID = UUID()
     let pokemon: Pokemon
     let ballType: Pokeball? = .normal
     let heldItem: Item?

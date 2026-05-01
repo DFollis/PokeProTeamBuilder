@@ -11,7 +11,7 @@ struct ContentView: View {
     @State private var team: PokemonTeam
     var model: ContentViewModel
     var body: some View {
-
+        // Navigation Tabs
         TabView {
             Tab("Team", systemImage: "list.clipboard") {
                 ListView(team: $team)
@@ -21,15 +21,12 @@ struct ContentView: View {
                 TypeMatchupView(team: $team)
 
             }
-            Tab(role: .search) {
-                FormView()
-            }
         }
     }
     init(model: ContentViewModel) {
-        
+
         self.model = model
-        self.team = self.model.data.Team
+        self.team = self.model.teams[0]
     }
 }
 

@@ -8,35 +8,48 @@
 import SwiftUI
 
 struct TeamItemView: View {
+    @State private var model: TeamItemViewModel = TeamItemViewModel()
     let pokemon: Pokemon?
     var body: some View {
         // checks if a pokemon is in the slot. Displays "Empty Slot" if not
-        if let p = pokemon {
-            HStack {
-                Image("\(p.dexID)")
+        HStack {
+            if model.loadingState == .loaded {
+                
+                Image("\(pokemon!.dexID)")
+                    .imageModifier()
                 VStack {
                     HStack {
-                        Text(p.name)
+                        Text(model.pokemon!.name)
                             .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
                             .bold()
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-
+                    
                     HStack {
-                        Text("\(p.type1)".titlized)
+                        Text("\(model.pokemon!.types[0].type.name)".titlized)
                         // checks if the pokemon has a second type
-                        if let t2 = p.type2 {
-                            Text("\(t2)".titlized)
+                        if model.pokemon!.types.count > 1 {
+                            Text("\(model.pokemon!.types[1].type.name)".titlized)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-
+                    
                 }
+                
+            } else if model.loadingState == .loading {
+                Text("Loading Pokemon")
+            } else {
+                if case .error(let error) = model.loadingState{
+                    Text(error)
+                }
+                    
             }
-        } else {
-            Text("Empty Slot")
+            
         }
-
+        .task{
+            await model.getPokemon(id: pokemon!.dexID)
+            print("something")
+        }
     }
 }
 

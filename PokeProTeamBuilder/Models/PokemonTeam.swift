@@ -4,21 +4,45 @@
 //
 //  Created by Dylan Follis on 4/8/26.
 //
+import Foundation
+import SwiftUI
 
 struct PokemonTeam {
-    var poke1: TeamMember?
-    var poke2: TeamMember?
-    var poke3: TeamMember?
-    var poke4: TeamMember?
-    var poke5: TeamMember?
-    var poke6: TeamMember?
+    // functionality for multiple teams to be added later
+    var teamName: String = "Team"
+    let teamID: UUID = UUID()
+    var members: [TeamMember] = []
+    let MAX_TEAM_SIZE: Int = 6
 
-    /// Creates a list of pokemon Team Members that can be iterated over
-    /// - Returns: List of TeamMembers
-    func listofpokemon() -> [TeamMember?] {
-        return [poke1, poke2, poke3, poke4, poke5, poke6]
+    /// adds members to the team
+    /// - Parameter member: a TeamMember to be added to the team
+    /// - Returns: a Bool of whether a member was added or not
+    mutating func addTeamMember(member: TeamMember) -> Bool {
+        if members.count < MAX_TEAM_SIZE {
+            members.append(member)
+            return true
+        }
+        return false
     }
-    mutating func removeTeamMember() {
-        self.poke6 = nil
+
+    /// removes a member from the Team
+    /// - Parameter member: TeamMember to be removed
+    /// - Returns: Bool of successful deletion
+    mutating func deleteTeamMember(member: TeamMember) -> Bool {
+        // compares the IDs to remove the correct member
+        for (idx, mem) in members.enumerated() {
+            if mem.id == member.id {
+                members.remove(at: idx)
+                return true
+            }
+        }
+        return false
     }
+
+    /// removes a member from the Team using IndexSet
+    /// - Parameter atOffSets: IndexSet of the member
+    mutating func deleteTeamMember(atOffSets: IndexSet) {
+        members.remove(atOffsets: atOffSets)
+    }
+
 }

@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+/// Gets the types from the PokemonType enum and creates an array of Types
+/// - Returns: Array of PokemonTypes
 func getTypes() -> [PokemonType] {
     var types: [PokemonType] = []
     PokemonType.allCases.forEach { type in
@@ -17,6 +19,7 @@ func getTypes() -> [PokemonType] {
 }
 
 struct FormView: View {
+    //
     @State private var term: String = ""
     @State private var type1: PokemonType?
     @State private var type2: PokemonType?
@@ -25,6 +28,9 @@ struct FormView: View {
 
     let step = 25
     let range = 175...800
+
+    // a void function to be ran to handle the sheet, specifically canceling the search
+    var cancelFunc: () -> Void
 
     var body: some View {
         NavigationStack {
@@ -60,7 +66,7 @@ struct FormView: View {
                 }
                 HStack {
                     Button("Cancel") {
-
+                        cancelFunc()
                     }
                     .foregroundStyle(.red)
                     Button("Search") {
@@ -77,5 +83,5 @@ struct FormView: View {
 }
 
 #Preview {
-    FormView()
+    FormView(cancelFunc: {})
 }

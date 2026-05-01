@@ -43,7 +43,7 @@ struct MatchupInfoView: View {
             }
 
         }, label: {Text(header)})
-        .backgroundStyle(background)
+        .addDarkBorder(color: background)
     }
 
 }
