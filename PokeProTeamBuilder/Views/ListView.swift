@@ -8,9 +8,9 @@
 import SwiftUI
 
 struct ListView: View {
-    @Binding var team: PokemonTeam
+    @Binding var team: Team
     @State private var isShowingSheet: Bool = false
-
+    let onRefresh: (() async -> Void)?
     var body: some View {
         NavigationStack {
             List {
@@ -22,6 +22,11 @@ struct ListView: View {
                 .onDelete(perform: delete)
 
             }
+//            .refreshable {
+//                if let refresh = onRefresh {
+//                    await refresh()
+//                }
+//            }
             .navigationTitle("Team")
             .navigationBarTitleDisplayMode(.large)
             .navigationBarItems(trailing: Button(action: search) {
@@ -62,9 +67,9 @@ struct ListView: View {
 
 #Preview {
     struct Preview: View {
-        @State var team: PokemonTeam = sampleData.Team
+        @State var team: Team = sampleData.Team
         var body: some View {
-            ListView(team: $team)
+            ListView(team: $team, onRefresh: nil)
         }
     }
 

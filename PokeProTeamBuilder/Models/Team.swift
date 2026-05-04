@@ -1,5 +1,5 @@
 //
-//  PokemonTeam.swift
+//  Team.swift
 //  Assignment2Poke
 //
 //  Created by Dylan Follis on 4/8/26.
@@ -7,7 +7,7 @@
 import Foundation
 import SwiftUI
 
-struct PokemonTeam {
+struct Team {
     // functionality for multiple teams to be added later
     var teamName: String = "Team"
     let teamID: UUID = UUID()

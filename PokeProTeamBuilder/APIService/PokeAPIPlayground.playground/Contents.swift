@@ -2,7 +2,7 @@ import UIKit
 
 Task {
     let service = PokeAPIService()
-    do{
+    do {
         let pokemonName = try await service.getPokemon(id: 1)
         print(pokemonName)
     } catch {

@@ -7,32 +7,32 @@
 import Foundation
 struct SampleData {
     let Pokemon: [Pokemon]
-    var Team: PokemonTeam
+    var Team: Team
     let Items: [Item]
 }
 // item data
 private let sitrusBerry = Item(name: "Sitrus Berry", filename: "sitrus-berry")
 
 // ability data
-private let overgrow = PokemonAbility(name: "Overgrow")
-private let blaze = PokemonAbility(name: "Blaze")
-private let torrent = PokemonAbility(name: "Torrent")
-private let shieldDust = PokemonAbility(name: "Shield Dust")
-private let multitype = PokemonAbility(name: "Multitype")
+private let overgrow = Ability(name: "Overgrow")
+private let blaze = Ability(name: "Blaze")
+private let torrent = Ability(name: "Torrent")
+private let shieldDust = Ability(name: "Shield Dust")
+private let multitype = Ability(name: "Multitype")
 
 // move data
-private let tackle = PokemonMove(name: "Tackle")
-private let growl = PokemonMove(name: "Growl")
-private let leer = PokemonMove(name: "Leer")
-private let sandAttack = PokemonMove(name: "Sand Attack")
+private let tackle = Move(name: "Tackle")
+private let growl = Move(name: "Growl")
+private let leer = Move(name: "Leer")
+private let sandAttack = Move(name: "Sand Attack")
 
 // pokemon data
-private let bulbasaur = Pokemon(pokeID: UUID(), name: "Bulbasaur", dexID: 1, weight: 15.2, height: 28, type1: .grass, type2: .poison)
-private let charmander = Pokemon(pokeID: UUID(), name: "Charmander", dexID: 4, weight: 18.7, height: 24, type1: .fire, type2: nil)
-private let squirtle = Pokemon(pokeID: UUID(), name: "Squirtle", dexID: 7, weight: 19.8, height: 20, type1: .water, type2: nil)
-private let caterpie = Pokemon(pokeID: UUID(), name: "Caterpie", dexID: 10, weight: 6.4, height: 12, type1: .bug, type2: nil)
-private let weedle = Pokemon(pokeID: UUID(), name: "Weedle", dexID: 13, weight: 7.1, height: 12, type1: .bug, type2: .poison)
-private let arceus = Pokemon(pokeID: UUID(), name: "Arceus", dexID: 493, weight: 705.5, height: 126, type1: .normal, type2: nil)
+private let bulbasaur = Pokemon(pokeID: UUID(), name: "Bulbasaur", dexID: 1, weight: 15, type1: .grass, type2: .poison)
+private let charmander = Pokemon(pokeID: UUID(), name: "Charmander", dexID: 4, weight: 18, type1: .fire, type2: nil)
+private let squirtle = Pokemon(pokeID: UUID(), name: "Squirtle", dexID: 7, weight: 19, type1: .water, type2: nil)
+private let caterpie = Pokemon(pokeID: UUID(), name: "Caterpie", dexID: 10, weight: 6, type1: .bug, type2: nil)
+private let weedle = Pokemon(pokeID: UUID(), name: "Weedle", dexID: 13, weight: 7, type1: .bug, type2: .poison)
+private let arceus = Pokemon(pokeID: UUID(), name: "Arceus", dexID: 493, weight: 705, type1: .normal, type2: nil)
 
 // builds team members
 private let poke1 = TeamMember(pokemon: bulbasaur, heldItem: sitrusBerry, ability: overgrow, move1: tackle, move2: growl, move3: leer, move4: sandAttack)
@@ -43,7 +43,7 @@ private let poke5 = TeamMember(pokemon: weedle, heldItem: sitrusBerry, ability: 
 private let poke6 = TeamMember(pokemon: arceus, heldItem: sitrusBerry, ability: multitype, move1: tackle, move2: growl, move3: leer, move4: sandAttack)
 
 // builds a team
-private let team = PokemonTeam(
+private let team = Team(
     teamName: "Test Name",
     members: [poke1, poke2, poke3, poke4, poke5, poke6])
 

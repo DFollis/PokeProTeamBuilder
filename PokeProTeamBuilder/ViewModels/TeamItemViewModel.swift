@@ -13,8 +13,8 @@ class TeamItemViewModel {
     var loadingState: LoadingState = .loading
     func getPokemon(id: Int) async {
         let service = PokeAPIService()
-       
-        do{
+
+        do {
             pokemon = try await service.getPokemon(id: id)
             loadingState = .loaded
         } catch {

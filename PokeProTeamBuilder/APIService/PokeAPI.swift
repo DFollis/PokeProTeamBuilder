@@ -6,11 +6,11 @@
 //
 import Foundation
 
-enum PokeAPIServiceError: Error{
+enum PokeAPIServiceError: Error {
     case invalidURL
     case networkFailure
     case decodingError
-    
+
 }
 
 struct PokeAPIService {
@@ -20,14 +20,14 @@ struct PokeAPIService {
         guard let url = URL(string: baseURL + path) else {
             throw PokeAPIServiceError.invalidURL
         }
-        
-        do{
+
+        do {
             let (data, _) = try await URLSession.shared.data(from: url)
             let decoder = JSONDecoder()
             decoder.keyDecodingStrategy = .convertFromSnakeCase
             let decodedPokemon = try decoder.decode(PokeAPIPokemon.self, from: data)
             return decodedPokemon
-        } catch DecodingError.dataCorrupted(_){
+        } catch DecodingError.dataCorrupted(_) {
             throw PokeAPIServiceError.decodingError
         } catch {
             print(error)

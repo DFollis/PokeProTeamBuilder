@@ -10,6 +10,7 @@ struct PokeAPIPokemon: Decodable {
     let name: String
     let sprites: PokeAPISprites
     let types: [PokeAPITypeContainer]
+    let weight: Int
 }
 
 struct PokeAPISprites: Decodable {

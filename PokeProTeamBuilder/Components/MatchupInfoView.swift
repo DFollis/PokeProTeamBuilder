@@ -10,7 +10,7 @@ import SwiftUI
 // view shows what defensive matchups the team has
 struct MatchupInfoView: View {
     let header: String
-    let values: Set<PokemonType>
+    let values: Set<Types>
     let background: Color
 
     var body: some View {

@@ -10,11 +10,11 @@ import SwiftUI
 /// Creates an Array of Sets for the team's type matchups
 /// - Parameter team: a PokemonTeam of Team Members
 /// - Returns: And Array of Sets of Pokemon Types
-func makeSets(team: PokemonTeam) -> [Set<PokemonType>] {
-    var typeSet: [Set<PokemonType>] = []
-    var weaknessSet: Set<PokemonType> = []
-    var resistanceSet: Set<PokemonType> = []
-    var immunitySet: Set<PokemonType> = []
+func makeSets(team: Team) -> [Set<Types>] {
+    var typeSet: [Set<Types>] = []
+    var weaknessSet: Set<Types> = []
+    var resistanceSet: Set<Types> = []
+    var immunitySet: Set<Types> = []
     // loops through the team and adds their type matchups to the 3 different sets
     for member in team.members {
         weaknessSet.formUnion(typeWeakness[member.pokemon.type1]!)
@@ -34,7 +34,7 @@ func makeSets(team: PokemonTeam) -> [Set<PokemonType>] {
     return typeSet
 }
 struct TypeMatchupView: View {
-    @Binding var team: PokemonTeam
+    @Binding var team: Team
     var body: some View {
         let typeSets = makeSets(team: team)
         ScrollView {
@@ -51,7 +51,7 @@ struct TypeMatchupView: View {
 
 #Preview {
     struct Preview: View {
-        @State var team: PokemonTeam = sampleData.Team
+        @State var team: Team = sampleData.Team
         var body: some View {
             TypeMatchupView(team: $team)
         }

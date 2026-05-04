@@ -14,7 +14,7 @@ struct TeamItemView: View {
         // checks if a pokemon is in the slot. Displays "Empty Slot" if not
         HStack {
             if model.loadingState == .loaded {
-                
+
                 Image("\(pokemon!.dexID)")
                     .imageModifier()
                 VStack {
@@ -24,7 +24,7 @@ struct TeamItemView: View {
                             .bold()
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    
+
                     HStack {
                         Text("\(model.pokemon!.types[0].type.name)".titlized)
                         // checks if the pokemon has a second type
@@ -33,20 +33,20 @@ struct TeamItemView: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    
+
                 }
-                
+
             } else if model.loadingState == .loading {
                 Text("Loading Pokemon")
             } else {
-                if case .error(let error) = model.loadingState{
+                if case .error(let error) = model.loadingState {
                     Text(error)
                 }
-                    
+
             }
-            
+
         }
-        .task{
+        .task {
             await model.getPokemon(id: pokemon!.dexID)
             print("something")
         }
